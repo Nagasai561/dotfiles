@@ -37,9 +37,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	
 	vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { desc = "Trigger LSP completion" })
 	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-	vim.keymap.set("i", "<C-S-Space>", vim.lsp.buf.signature_help, { desc = "Show parameter hints" })
+	vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, { desc = "Show parameter hints" })
 	vim.keymap.set("n", "cd", vim.lsp.buf.rename, { desc = "Rename symbol" })
 	vim.keymap.set("n", "g.", vim.lsp.buf.code_action, { desc = "Code action" })
+	vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Show documentation" })
   end,
 })
 
