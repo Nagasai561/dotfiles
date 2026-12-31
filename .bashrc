@@ -16,4 +16,10 @@ alias pbpaste='wl-paste'
 # Python venv
 source "$HOME/.venv/bin/activate"
 
-export PATH="/home/nagasai/.local/bin:$PATH"
+# PATH
+PATH="$PATH:/home/nagasai/.local/bin"
+PATH="$PATH:/home/nagasai/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin"
+export PATH
+
+# Other
+export EDITOR=nvim

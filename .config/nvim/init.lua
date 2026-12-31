@@ -2,14 +2,17 @@ vim.opt.cursorline = true
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
 vim.opt.number = true
-vim.opt.completeopt = { "fuzzy", "noinsert", "popup", "menuone" }
+vim.opt.completeopt = { "fuzzy", "noinsert", "popup", "menuone", "noselect" }
 vim.opt.signcolumn = "yes"
 vim.cmd.colorscheme("catppuccin")
 
 vim.pack.add{
   { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/kylechui/nvim-surround' },
-  { src = 'https://github.com/nvim-treesitter/nvim-treesitter' }
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
+  { src = 'https://github.com/nvim-lua/plenary.nvim' },
+  { src = 'https://github.com/nvim-telescope/telescope.nvim' },
+  { src = 'https://github.com/nvim-telescope/telescope-fzf-native.nvim' }
 }
 
 -- diagnostics
@@ -22,6 +25,7 @@ vim.lsp.enable('pyright')
 vim.lsp.enable('clangd')
 vim.lsp.enable('bashls')
 vim.lsp.enable('jsonls')
+vim.lsp.enable('rust_analyzer')
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
@@ -32,6 +36,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     })
 	
 	vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { desc = "Trigger LSP completion" })
+	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 	vim.keymap.set("i", "<C-S-Space>", vim.lsp.buf.signature_help, { desc = "Show parameter hints" })
 	vim.keymap.set("n", "cd", vim.lsp.buf.rename, { desc = "Rename symbol" })
 	vim.keymap.set("n", "g.", vim.lsp.buf.code_action, { desc = "Code action" })
@@ -40,3 +45,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Plugin specific
 require("nvim-treesitter").install({"c", "python"}) -- needs tree-sitter-cli
+
+local builtin = require('telescope.builtin')
+vim.keymap.set('n', '<C-p>', builtin.find_files, { desc = 'Open a file' })
+vim.keymap.set('n', 'g/', builtin.live_grep, { desc = 'Live grep' })
